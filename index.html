@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudo Estratégico de Crescimento — Mondelle Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #E5D4BD;
+    --cream-light: #F0E3D1;
+    --cream-soft: #EADBC4;
+    --terracotta: #A04530;
+    --terracotta-dark: #823625;
+    --terracotta-deep: #6B2C1E;
+    --ink: #2A1810;
+    --ink-soft: #4A352A;
+    --whatsapp: #25D366;
+    --whatsapp-dark: #128C7E;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .display { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: -0.02em; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 1.5rem;
+    position: relative;
+    background: radial-gradient(ellipse at top, var(--cream-light) 0%, var(--cream) 70%);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 2rem; left: 2rem; right: 2rem; bottom: 2rem;
+    border: 1px solid rgba(160, 69, 48, 0.25);
+    pointer-events: none;
+  }
+
+  .logo-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 40px rgba(160, 69, 48, 0.25);
+  }
+
+  .logo-circle svg { width: 55px; height: 55px; fill: var(--cream); }
+
+  .hero .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    font-size: 0.75rem;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--terracotta-deep);
+    max-width: 900px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--terracotta);
+  }
+
+  .hero .subtitle {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    max-width: 620px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(160, 69, 48, 0.2);
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .meta-item .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--terracotta);
+    margin-bottom: 0.25rem;
+  }
+
+  .meta-item .value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--terracotta);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    opacity: 0.7;
+    animation: floatY 2.5s ease-in-out infinite;
+  }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 1.5rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--terracotta);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+
+  .section-num::before {
+    content: "";
+    width: 30px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 600;
+    color: var(--terracotta-deep);
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    max-width: 800px;
+  }
+
+  h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+  }
+
+  h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  p { margin-bottom: 1.25rem; color: var(--ink-soft); font-size: 1.05rem; }
+  p strong { color: var(--ink); }
+
+  /* Alternate section backgrounds */
+  .section-alt { background: var(--cream-soft); }
+  .section-dark { background: var(--terracotta-deep); color: var(--cream-light); }
+  .section-dark h2, .section-dark h3 { color: var(--cream-light); }
+  .section-dark .section-num { color: var(--cream); }
+  .section-dark .section-num::before { background: var(--cream); }
+  .section-dark p { color: rgba(245, 230, 210, 0.85); }
+
+  /* Pill list */
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 1.5rem 0;
+  }
+
+  .pill-list li {
+    background: var(--cream-light);
+    border: 1px solid rgba(160, 69, 48, 0.2);
+    color: var(--terracotta-deep);
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+  }
+
+  .pill-list li:hover {
+    background: var(--terracotta);
+    color: var(--cream-light);
+    border-color: var(--terracotta);
+    transform: translateY(-2px);
+  }
+
+  .section-dark .pill-list li {
+    background: rgba(245, 230, 210, 0.08);
+    border-color: rgba(245, 230, 210, 0.2);
+    color: var(--cream-light);
+  }
+
+  .section-dark .pill-list li:hover {
+    background: var(--cream-light);
+    color: var(--terracotta-deep);
+  }
+
+  /* Cards grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .card {
+    background: var(--cream-light);
+    border: 1px solid rgba(160, 69, 48, 0.18);
+    padding: 2rem 1.75rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--terracotta);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(160, 69, 48, 0.12);
+  }
+
+  .card:hover::before { transform: scaleY(1); }
+
+  .card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: var(--terracotta);
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+    opacity: 0.6;
+  }
+
+  .card h4 {
+    color: var(--terracotta-deep);
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .card p { font-size: 0.95rem; margin-bottom: 0; }
+
+  /* Two-column */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  /* Diagnostic table */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .diag-item {
+    background: rgba(245, 230, 210, 0.06);
+    border-left: 3px solid var(--cream);
+    padding: 1.5rem 1.5rem;
+  }
+
+  .diag-item .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+  }
+
+  .diag-item .value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--cream-light);
+  }
+
+  /* Roadmap (etapas) */
+  .roadmap { margin-top: 2rem; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(160, 69, 48, 0.18);
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--terracotta);
+    line-height: 1;
+    opacity: 0.85;
+  }
+
+  .step-content h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-objective {
+    font-style: italic;
+    color: var(--terracotta-dark);
+    margin-bottom: 1rem;
+    font-size: 0.98rem;
+  }
+
+  @media (max-width: 600px) {
+    .step { grid-template-columns: 1fr; gap: 0.5rem; }
+    .step-num { font-size: 2.5rem; }
+  }
+
+  /* Conclusion section */
+  .conclusion-card {
+    background: var(--cream-light);
+    border: 1px solid rgba(160, 69, 48, 0.2);
+    padding: 3.5rem;
+    margin-top: 3rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .conclusion-card::before, .conclusion-card::after {
+    content: "";
+    position: absolute;
+    width: 40px; height: 40px;
+    border: 2px solid var(--terracotta);
+  }
+  .conclusion-card::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+  .conclusion-card::after { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+  .conclusion-card h3 {
+    font-size: 2rem;
+    color: var(--terracotta-deep);
+    margin-top: 0;
+  }
+
+  @media (max-width: 600px) { .conclusion-card { padding: 2rem 1.5rem; } }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--terracotta-deep) 0%, var(--terracotta) 100%);
+    text-align: center;
+    padding: 7rem 1.5rem;
+    color: var(--cream-light);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(245, 230, 210, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(245, 230, 210, 0.06) 0%, transparent 40%);
+  }
+
+  .cta-section .container { position: relative; z-index: 1; }
+
+  .cta-section .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    font-size: 0.75rem;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+    font-weight: 500;
+  }
+
+  .cta-section h2 {
+    color: var(--cream-light);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    margin: 0 auto 1.5rem;
+    max-width: 800px;
+  }
+
+  .cta-section p {
+    color: rgba(245, 230, 210, 0.9);
+    font-size: 1.15rem;
+    max-width: 620px;
+    margin: 0 auto 3rem;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: var(--cream-light);
+    color: var(--terracotta-deep);
+    padding: 1.2rem 2.5rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  .cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+    background: #fff;
+  }
+
+  .cta-button svg { width: 22px; height: 22px; fill: var(--whatsapp-dark); }
+
+  .cta-phone {
+    margin-top: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--cream-soft);
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+
+  footer .logo-circle {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 1rem;
+  }
+  footer .logo-circle svg { width: 32px; height: 32px; }
+
+  footer .handle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--terracotta-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  footer .prepared {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  /* Floating WhatsApp */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: var(--whatsapp);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(37, 211, 102, 0.5);
+  }
+
+  .whatsapp-float svg { width: 32px; height: 32px; fill: white; }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="logo-circle">
+    <svg viewBox="0 0 100 100"><path d="M50 15c-8 8-15 12-22 14 6 5 10 12 10 22 0-10 4-17 12-22-7-2-14-6-22-14h22zm0 0c8 8 15 12 22 14-6 5-10 12-10 22 0-10-4-17-12-22 7-2 14-6 22-14H50zm-12 36c0 14-8 24-22 26 14 2 22 12 22 26 0-14 8-24 22-26-14-2-22-12-22-26zm24 0c0 14 8 24 22 26-14 2-22 12-22 26 0-14-8-24-22-26 14-2 22-12 22-26z"/></svg>
+  </div>
+  <div class="eyebrow">Preparado para Nathália Barreto</div>
+  <h1>Estudo Estratégico de <em>Crescimento</em></h1>
+  <p class="subtitle">Análise de Mercado, Posicionamento Digital e Oportunidades de Escala para a Mondelle Brasil.</p>
+  <div class="meta">
+    <div class="meta-item">
+      <div class="label">Marca</div>
+      <div class="value">Mondelle Brasil</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Instagram</div>
+      <div class="value">@mondellebrasil</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Segmento</div>
+      <div class="value">Moda Feminina</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">Role para começar</div>
+</section>
+
+<!-- 1. VISÃO GERAL -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-num">01 — Visão Geral</div>
+    <h2>Uma marca acima da média regional no segmento de moda feminina.</h2>
+    <p>A Mondelle Brasil já demonstra um posicionamento sólido. A empresa transmite branding premium, estética sofisticada, forte apelo visual, organização de marca, autoridade regional e estrutura de varejo consolidada.</p>
+    <p>Além do e-commerce, a marca já possui múltiplas unidades físicas em Manaus, incluindo presença em shopping centers e regiões estratégicas — sinal de que ultrapassou a fase de validação.</p>
+
+    <h4>Momento atual da marca</h4>
+    <ul class="pill-list">
+      <li>Fortalecimento de marca</li>
+      <li>Expansão</li>
+      <li>Aumento de escala</li>
+      <li>Consolidação digital</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. ESTRUTURA -->
+<section class="section-alt reveal">
+  <div class="container">
+    <div class="section-num">02 — Estrutura Atual</div>
+    <h2>Operação multiloja com presença consolidada em Manaus.</h2>
+
+    <div class="cards-grid">
+      <div class="card"><div class="card-num">01</div><h4>Sumaúma Park Shopping</h4><p>Presença em shopping center estratégico.</p></div>
+      <div class="card"><div class="card-num">02</div><h4>São Pedro</h4><p>Unidade de bairro consolidada.</p></div>
+      <div class="card"><div class="card-num">03</div><h4>Manoa</h4><p>Cobertura regional ampliada.</p></div>
+      <div class="card"><div class="card-num">04</div><h4>São José</h4><p>Atendimento à zona estratégica.</p></div>
+      <div class="card"><div class="card-num">05</div><h4>Eduardo Ribeiro</h4><p>Localização de alto fluxo.</p></div>
+      <div class="card"><div class="card-num">06</div><h4>Rui Barbosa</h4><p>Capilaridade urbana fortalecida.</p></div>
+    </div>
+
+    <h4 style="margin-top: 3rem;">O que isso revela</h4>
+    <ul class="pill-list">
+      <li>Operação multiloja</li>
+      <li>Reconhecimento regional</li>
+      <li>Validação comercial</li>
+      <li>Forte presença física</li>
+      <li>Potencial omnichannel</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. MERCADO -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-num">03 — Cenário do Mercado</div>
+    <h2>Moda feminina é um dos segmentos mais fortes do digital.</h2>
+    <div class="two-col">
+      <div>
+        <h4>Impulsionadores do setor</h4>
+        <ul class="pill-list">
+          <li>Instagram</li>
+          <li>TikTok</li>
+          <li>Influenciadoras</li>
+          <li>Compras emocionais</li>
+          <li>Consumo por desejo</li>
+          <li>E-commerce</li>
+          <li>Conteúdo visual</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quem cresce rapidamente</h4>
+        <p>Empresas que conseguem unir <strong>branding</strong>, <strong>tráfego pago</strong>, <strong>criativos fortes</strong>, <strong>influência digital</strong> e <strong>recorrência</strong> normalmente conquistam espaço de forma acelerada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DIAGNÓSTICO -->
+<section class="section-alt reveal">
+  <div class="container">
+    <div class="section-num">04 — Diagnóstico do Posicionamento</div>
+    <h2>Pontos observados na Mondelle hoje.</h2>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Identidade Visual</h4>
+        <p>Consistente, profissional e alinhada com marcas premium do segmento.</p>
+      </div>
+      <div class="card">
+        <h4>Estética</h4>
+        <p>O conteúdo transmite elegância, feminilidade, lifestyle e sofisticação.</p>
+      </div>
+      <div class="card">
+        <h4>Comunicação</h4>
+        <p>Visual alinhado com referências modernas do mercado fashion.</p>
+      </div>
+      <div class="card">
+        <h4>Potencial Digital</h4>
+        <p>Enorme facilidade para anúncios, campanhas, vídeos, remarketing, viralização e branding.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CONCORRÊNCIA -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-num">05 — Concorrência</div>
+    <h2>O que as marcas que mais crescem estão fazendo.</h2>
+
+    <ul class="pill-list">
+      <li>Reels diários</li>
+      <li>Campanhas agressivas</li>
+      <li>Influenciadoras</li>
+      <li>Provador</li>
+      <li>TikTok</li>
+      <li>Remarketing</li>
+      <li>Campanhas de coleção</li>
+      <li>Criativos emocionais</li>
+    </ul>
+
+    <p style="margin-top: 2rem;">A disputa do setor não acontece apenas no preço. Ela acontece principalmente em:</p>
+    <ul class="pill-list">
+      <li>Atenção</li>
+      <li>Branding</li>
+      <li>Percepção de valor</li>
+      <li>Autoridade visual</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. OPORTUNIDADES -->
+<section class="section-alt reveal">
+  <div class="container">
+    <div class="section-num">06 — Oportunidades</div>
+    <h2>Cinco frentes claras de crescimento para a Mondelle.</h2>
+
+    <div class="roadmap">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Escala Digital</h3>
+          <p>Perfil ideal para escalar via Meta Ads, Instagram Ads, TikTok Ads, Google Shopping e remarketing — em um segmento com recompra, ticket recorrente e forte consumo emocional.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Domínio Regional</h3>
+          <p>Com estrutura física consolidada, há oportunidade clara de dominar o digital em Manaus, fortalecer o branding regional, aumentar reconhecimento e gerar recorrência.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Influenciadoras</h3>
+          <p>Perfil ideal para micro influenciadoras, creators locais, conteúdo lifestyle e campanhas de prova social — alavancas que aceleram o crescimento no segmento fashion.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Conteúdo de Alta Conversão</h3>
+          <p>Provador, montagem de looks, tendências, reels rápidos, bastidores, lifestyle, transições e o clássico "como ficou no corpo".</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h3>Escala Nacional</h3>
+          <p>Possibilidade real de expansão do e-commerce, crescimento nacional, fortalecimento digital e vendas fora do Amazonas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PONTOS FORTES -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-num">07 — Pontos Fortes</div>
+    <h2>O que torna a Mondelle uma marca pronta para escalar.</h2>
+
+    <div class="cards-grid">
+      <div class="card"><h4>Branding</h4><p>Transmite profissionalismo e sofisticação.</p></div>
+      <div class="card"><h4>Estrutura</h4><p>Operação física consolidada em Manaus.</p></div>
+      <div class="card"><h4>Estética</h4><p>Visual acima da média do mercado regional.</p></div>
+      <div class="card"><h4>Escalabilidade</h4><p>Produto altamente favorável para mídia paga.</p></div>
+      <div class="card"><h4>Recorrência</h4><p>Moda feminina gera recompra constante.</p></div>
+      <div class="card"><h4>Potencial Emocional</h4><p>Vende autoestima, pertencimento, estilo e desejo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. PONTOS DE ATENÇÃO -->
+<section class="section-alt reveal">
+  <div class="container">
+    <div class="section-num">08 — Pontos de Atenção</div>
+    <h2>Os desafios que precisam de estratégia clara.</h2>
+
+    <div class="cards-grid">
+      <div class="card"><h4>Mercado Competitivo</h4><p>O setor de moda disputa atenção o tempo inteiro.</p></div>
+      <div class="card"><h4>Dependência de Criativos</h4><p>Quem domina criativos domina alcance e vendas.</p></div>
+      <div class="card"><h4>Necessidade de Constância</h4><p>Moda exige presença, frequência, atualização e tendência.</p></div>
+      <div class="card"><h4>Concorrência Agressiva</h4><p>Grandes marcas e marketplaces aumentam o custo de atenção.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ESTRATÉGIA -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-num">09 — Estratégia Recomendada</div>
+    <h2>Roadmap em seis etapas para acelerar o crescimento.</h2>
+
+    <div class="roadmap">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Fortalecimento de Branding</h3>
+          <p class="step-objective">Objetivo: aumentar percepção de valor e autoridade regional.</p>
+          <ul class="pill-list">
+            <li>Fortalecimento visual</li>
+            <li>Padronização de comunicação</li>
+            <li>Posicionamento lifestyle</li>
+            <li>Campanhas aspiracionais</li>
+            <li>Humanização da marca</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Estratégia de Conteúdo</h3>
+          <p class="step-objective">Conteúdos prioritários para o feed e os reels.</p>
+          <ul class="pill-list">
+            <li>Reels diários</li>
+            <li>Provador</li>
+            <li>Tendências</li>
+            <li>Bastidores</li>
+            <li>Looks completos</li>
+            <li>Vídeos rápidos</li>
+            <li>Lifestyle feminino</li>
+            <li>Rotina da loja</li>
+            <li>Criativos emocionais</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Tráfego Pago</h3>
+          <p class="step-objective">Campanhas ideais para o perfil da marca.</p>
+          <ul class="pill-list">
+            <li>Conversão</li>
+            <li>Catálogo dinâmico</li>
+            <li>Remarketing</li>
+            <li>Coleção</li>
+            <li>Sazonais</li>
+            <li>Por look</li>
+            <li>Regionais por unidade</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Influenciadoras</h3>
+          <p class="step-objective">Estratégia baseada em creators locais e prova social.</p>
+          <ul class="pill-list">
+            <li>Creators locais</li>
+            <li>Micro influenciadoras</li>
+            <li>Prova social</li>
+            <li>Vídeos reais</li>
+            <li>Campanhas colaborativas</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h3>CRM e Relacionamento</h3>
+          <p class="step-objective">Estrutura recomendada para retenção e recompra.</p>
+          <ul class="pill-list">
+            <li>Recuperação de carrinho</li>
+            <li>WhatsApp</li>
+            <li>Lista VIP</li>
+            <li>Lançamentos</li>
+            <li>Fidelização</li>
+            <li>Recompra</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">06</div>
+        <div class="step-content">
+          <h3>Expansão Digital</h3>
+          <p class="step-objective">Objetivo: fortalecer vendas online e crescimento nacional.</p>
+          <ul class="pill-list">
+            <li>Google Shopping</li>
+            <li>SEO</li>
+            <li>TikTok Ads</li>
+            <li>Remarketing nacional</li>
+            <li>Campanhas para novas regiões</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. DIAGNÓSTICO FINAL -->
+<section class="section-dark reveal">
+  <div class="container">
+    <div class="section-num">10 — Diagnóstico Final</div>
+    <h2>O retrato consolidado da marca hoje.</h2>
+
+    <div class="diag-grid">
+      <div class="diag-item"><div class="label">Estrutura da Empresa</div><div class="value">Consolidada Regionalmente</div></div>
+      <div class="diag-item"><div class="label">Potencial Digital</div><div class="value">Muito Alto</div></div>
+      <div class="diag-item"><div class="label">Potencial para Mídia Paga</div><div class="value">Extremamente Alto</div></div>
+      <div class="diag-item"><div class="label">Potencial de Crescimento</div><div class="value">Muito Forte</div></div>
+      <div class="diag-item"><div class="label">Potencial de Branding</div><div class="value">Excelente</div></div>
+      <div class="diag-item"><div class="label">Possibilidade de Expansão</div><div class="value">Alta</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSÃO -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-num">Conclusão</div>
+    <h2>A Mondelle está pronta para se tornar uma referência digital ainda maior no fashion.</h2>
+    <p>A Mondelle Brasil já demonstra uma base sólida de marca e operação. A empresa possui características extremamente favoráveis para crescimento através do digital: forte apelo visual, branding consistente, estrutura física consolidada, potencial de recompra, mercado emocional e facilidade para criação de campanhas.</p>
+
+    <div class="conclusion-card">
+      <h3>A oportunidade mais forte da marca hoje</h3>
+      <p>Não está apenas em abrir novas lojas físicas — está em:</p>
+      <ul class="pill-list" style="justify-content: center;">
+        <li>Fortalecer branding digital</li>
+        <li>Dominar o posicionamento regional</li>
+        <li>Estruturar campanhas de mídia</li>
+        <li>Aumentar recorrência</li>
+        <li>Tornar-se referência digital no fashion</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="eyebrow">Vamos colocar isso em prática</div>
+    <h2>Gostou da análise? Vamos conversar sobre o próximo passo.</h2>
+    <p>Posso te ajudar a estruturar cada uma dessas frentes — branding, mídia, conteúdo e expansão — em um plano de execução real para a Mondelle.</p>
+
+    <a class="cta-button" href="https://wa.me/554291368151?text=Eu%20gostei%20dessa%20an%C3%A1lise%20de%20mercado%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.%20Voc%C3%AA%20poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar no WhatsApp
+    </a>
+
+    <div class="cta-phone">(42) 9136-8151</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-circle">
+    <svg viewBox="0 0 100 100"><path d="M50 15c-8 8-15 12-22 14 6 5 10 12 10 22 0-10 4-17 12-22-7-2-14-6-22-14h22zm0 0c8 8 15 12 22 14-6 5-10 12-10 22 0-10-4-17-12-22 7-2 14-6 22-14H50zm-12 36c0 14-8 24-22 26 14 2 22 12 22 26 0-14 8-24 22-26-14-2-22-12-22-26zm24 0c0 14 8 24 22 26-14 2-22 12-22 26 0-14-8-24-22-26 14-2 22-12 22-26z"/></svg>
+  </div>
+  <div class="handle">@mondellebrasil</div>
+  <div>Estudo Estratégico de Crescimento — Mondelle Brasil</div>
+  <div class="prepared">Preparado para Nathália Barreto</div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="whatsapp-float" href="https://wa.me/554291368151?text=Eu%20gostei%20dessa%20an%C3%A1lise%20de%20mercado%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.%20Voc%C3%AA%20poderia%20me%20ajudar%3F" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
